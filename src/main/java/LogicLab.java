@@ -289,18 +289,20 @@ public class LogicLab
     public static int promoDiscount(String promo, int hour, boolean wants3D)
     {
         // TODO Part 6: check promo != null FIRST in each condition
+        int cents = 0;
+        boolean isMatinee = (hour <17);
         if (promo != null && promo.equals("FLIMCLUB"))
         {
             cents -=150;
         }
-        else if (promo != null && promo.equals(EARLYBIRD))
+        else if (promo != null && promo.equals("EARLYBIRD"))
         {
             if (isMatinee && !wants3D)
             {
                 cents -= 200;
             }
         }
-        return promoDiscount;
+        return cents ;
     }
 
     // ---------------------------------------------------------------
@@ -336,7 +338,21 @@ public class LogicLab
     public static String compareCodes(String first, String second)
     {
         // TODO Part 7: test == first, then equals, then fall through
-        return "";
+        
+         if (first == second)
+         
+            {
+                return "same object";
+            }
+            else if (first.equals(second))
+            {
+                return "same characters";
+            }
+            else
+            {
+                return "different";
+            }
+        
     }
 
     // ---------------------------------------------------------------
