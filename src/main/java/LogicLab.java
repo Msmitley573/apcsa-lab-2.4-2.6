@@ -30,7 +30,7 @@ public class LogicLab
     // under, "Senior" for 65 or over, and "Adult" for everyone else.
     //
     // TicketKiosk lines 63-76:
-    //
+    //    
     //     if (isChild)
     //     {
     //         ticketType = "Child";
@@ -62,7 +62,21 @@ public class LogicLab
     public static String ticketType(int age)
     {
         // TODO Part 1: use if, else if, else to return the ticket type
-        return "";
+        String ticketType;
+        if (age <= 12)
+        {
+            ticketType = "Child";
+        }
+        else if (age >= 65)
+        {
+            ticketType = "Senior";
+        }
+        else
+        {
+            ticketType = "Adult";
+        }
+        
+        return ticketType;
     }
 
     // ---------------------------------------------------------------
@@ -93,7 +107,9 @@ public class LogicLab
     public static boolean isOpen(int hour)
     {
         // TODO Part 2: join two comparisons with &&
-        return false;
+         boolean isOpen = hour >= 10 && hour <= 22;
+
+        return isOpen;
     }
 
     // ---------------------------------------------------------------
@@ -130,7 +146,18 @@ public class LogicLab
     public static boolean needsAdult(int age, int hour)
     {
         // TODO Part 3: an if inside an if; return true only from the inner one
+        if (hour >= 21)
+            {
+            if (age < 17)
+                {
+                    System.out.println("Guests under 17 need an adult with them");
+                }
+        }
+        
+        
+        
         return false;
+        
     }
 
     // ---------------------------------------------------------------
@@ -166,6 +193,7 @@ public class LogicLab
     public static boolean isClosed(int hour)
     {
         // TODO Part 4: apply De Morgan's law -- no ! allowed
+        boolean isClosed = hour < 10 || hour > 22;
         return false;
     }
 
@@ -205,7 +233,15 @@ public class LogicLab
     public static String promoLine(String promo)
     {
         // TODO Part 5: test promo == null, then return the right line
-        return "";
+        if (promo == null)
+        {
+            System.out.println ("Promo:none");
+        }
+        else
+        {
+            System.out.println("Promo: " + promo);
+        }
+        return promo;
     }
 
     // ---------------------------------------------------------------
@@ -253,7 +289,18 @@ public class LogicLab
     public static int promoDiscount(String promo, int hour, boolean wants3D)
     {
         // TODO Part 6: check promo != null FIRST in each condition
-        return 0;
+        if (promo != null && promo.equals("FLIMCLUB"))
+        {
+            cents -=150;
+        }
+        else if (promo != null && promo.equals(EARLYBIRD))
+        {
+            if (isMatinee && !wants3D)
+            {
+                cents -= 200;
+            }
+        }
+        return promoDiscount;
     }
 
     // ---------------------------------------------------------------
