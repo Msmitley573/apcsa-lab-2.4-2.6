@@ -146,17 +146,17 @@ public class LogicLab
     public static boolean needsAdult(int age, int hour)
     {
         // TODO Part 3: an if inside an if; return true only from the inner one
-        if (hour >= 21)
+        if (age <17)
             {
-            if (age < 17)
+            if (hour >= 21)
                 {
                     System.out.println("Guests under 17 need an adult with them");
                 }
-        }
+        
+    }
         
         
-        
-        return false;
+        return true;
         
     }
 
