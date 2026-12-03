@@ -312,7 +312,22 @@ public class LogicLab
     public static String compareCodes(String first, String second)
     {
         // TODO Part 7: test == first, then equals, then fall through
-        return "";
+        
+        if (first == second)
+
+        {
+            return "same object";
+        }
+    
+            else if (first.equals(second))
+        {
+            return "same characters";
+        }
+        else
+        {
+            return "different";
+        }
+        
     }
 
     // ---------------------------------------------------------------
