@@ -59,11 +59,25 @@ public class LogicLab
     // age < 65 for "Adult", an 8-year-old gets "Adult" -- 8 < 65 is the first
     // true expression, so the Child branch is never reached.
     // ---------------------------------------------------------------
-    public static String ticketType(int age)
+    public static String ticketType (int age)
     {
         // TODO Part 1: use if, else if, else to return the ticket type
-        return "";
-    }
+        String ticketType;
+        if (age <= 12)
+        {
+            ticketType = "Child";
+        }
+        else if ( age >= 65)
+        {
+            ticketType = "Senior";
+         }
+        else
+        {
+            ticketType = "Adult";
+        }
+        return ticketType;
+    
+    }   
 
     // ---------------------------------------------------------------
     // PART 2: && is true only when both sides are true
@@ -93,7 +107,8 @@ public class LogicLab
     public static boolean isOpen(int hour)
     {
         // TODO Part 2: join two comparisons with &&
-        return false;
+        boolean isOpen = hour >= 10 && hour <= 22;
+        return isOpen;
     }
 
     // ---------------------------------------------------------------
@@ -130,6 +145,14 @@ public class LogicLab
     public static boolean needsAdult(int age, int hour)
     {
         // TODO Part 3: an if inside an if; return true only from the inner one
+        if (hour >= 21)
+        { 
+            if (age < 17)
+            {
+                System.out.println("Guest under 17 need an adult withh them");
+                return true;
+            }
+        }
         return false;
     }
 
