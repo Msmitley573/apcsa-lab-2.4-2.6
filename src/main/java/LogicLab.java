@@ -149,7 +149,7 @@ public class LogicLab
         { 
             if (age < 17)
             {
-                System.out.println("Guest under 17 need an adult wit     h them");
+                System.out.println("Guest under 17 need an adult with them");
                 return true;
             }
         }
