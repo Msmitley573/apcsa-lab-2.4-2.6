@@ -228,7 +228,17 @@ public class LogicLab
     public static String promoLine(String promo)
     {
         // TODO Part 5: test promo == null, then return the right line
-        return "";
+        if (promo == null)
+            
+        {
+            return "Promo: none";
+        }
+        else
+        {
+            return "Promo:" + promo;
+        }
+        
+        
     }
 
     // ---------------------------------------------------------------
