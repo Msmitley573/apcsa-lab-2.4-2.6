@@ -235,7 +235,7 @@ public class LogicLab
         }
         else
         {
-            return "Promo:" + promo;
+            return "Promo: " + promo;
         }
         
         
