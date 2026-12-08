@@ -190,7 +190,7 @@ public class LogicLab
     {
         // TODO Part 4: apply De Morgan's law -- no ! allowed
         
-        isClosed = hour < 10 || hour > 22;
+         boolean isOpen = hour < 10 || hour > 22;
         return false;
     }
 
