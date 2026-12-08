@@ -189,6 +189,8 @@ public class LogicLab
     public static boolean isClosed(int hour)
     {
         // TODO Part 4: apply De Morgan's law -- no ! allowed
+        
+        isClosed = hour < 10 || hour > 22;
         return false;
     }
 
@@ -286,6 +288,12 @@ public class LogicLab
     public static int promoDiscount(String promo, int hour, boolean wants3D)
     {
         // TODO Part 6: check promo != null FIRST in each condition
+        promo = null;
+         if (!entered.equals("none"))
+         {
+            promo = entered;
+         }
+         if (promo == null)
         return 0;
     }
 
